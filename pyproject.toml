@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asset-label-printer"
+version = "1.0.0"
+description = "企业资产标签打印命令行工具 - 批量生成条码和标签文件"
+requires-python = ">=3.9"
+dependencies = [
+    "click>=8.1.0",
+    "Pillow>=10.0.0",
+    "qrcode[pil]>=7.4.0",
+    "python-barcode>=0.15.1",
+    "openpyxl>=3.1.0",
+    "reportlab>=4.0.0",
+    "tabulate>=0.9.0",
+]
+
+[project.scripts]
+asset-label = "asset_label.cli:cli"
+
+[tool.setuptools.packages.find]
+include = ["asset_label*"]
